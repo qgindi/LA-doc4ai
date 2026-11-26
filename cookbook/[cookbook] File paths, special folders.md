@@ -1,0 +1,55 @@
+# File paths, special folders
+
+Examples of file and directory (folder) [paths](🔗).
+
+```csharp
+string file = @"C:\Windows\System32\Notepad.exe";
+string folder = @"C:\Windows\System32";
+string drive = @"C:\"; //some functions also support C: without \
+string networkFile = @"\\computer\folder\folder2\file.txt";
+string networkDrive = @"\\computer\folder\";
+```
+
+Without `@` would need to escape `\` characters.
+
+```csharp
+file = "C:\\Windows\\System32\\Notepad.exe";
+```
+
+Use class `Au.folders` to get paths of special folders.
+
+```csharp
+string file2 = folders.System + "Notepad.exe";
+string folder2 = folders.Documents;
+```
+
+Special folders and environment variables can be in path string. Some functions support such strings; for others need `Au.More.Path2.Expand`.
+
+```csharp
+string pathSF = @"%folders.Documents%\file.txt";
+pathSF = Path2.Expand(pathSF); //like C:\Users\Me\Documents\file.txt
+
+Environment.SetEnvironmentVariable("TestPath", @"C:\Test");
+string pathEV = Path2.Expand(@"%TestPath%\file.txt"); //C:\Test\file.txt
+```
+
+Use classes [Path](🔗) and `Au.More.Path2` to manipulate path strings.
+
+```csharp
+string s = @"C:\Windows\System32\Notepad.exe";
+string dir = Path2.GetDirectory(s); //C:\Windows\System32
+string name = Path2.GetName(s); //Notepad.exe
+string nameNoExt = Path2.GetNameNoExt(s); //Notepad
+string ext = Path.GetExtension(s); //.exe
+string s2 = Path2.Join(dir, name); //C:\Windows\System32\Notepad.exe
+s2 = dir / name; //the same
+print.it(Path2.IsFullPath(s), Path2.IsFullPath(name)); //True, False
+var randomName = folders.ThisAppTemp + Guid.NewGuid().ToString() + ".txt"; //like C:\Users\Me\AppData\Local\Temp\Au\22bb3821-dae5-4ac2-94b5-363a22dbf40d.txt
+var normal = Path2.Normalize(@"C:\A\B\..\C\file.txt"); //C:\A\C\file.txt
+var full = Path2.Normalize(@"relative\file.txt", folders.Documents); //C:\Users\G\Documents\relative\file.txt
+var full2 = Path2.Normalize(@"C:\full\file.txt", folders.Documents); //C:\full\file.txt
+
+var xml = Path.ChangeExtension(s, "xml"); //C:\Windows\System32\Notepad.xml
+var root = Path.GetPathRoot(s); //C:\
+var tempName = Path.GetTempFileName(); //like C:\Users\Me\AppData\Local\Temp\tmpDC9E.tmp
+```
